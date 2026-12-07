@@ -1,20 +1,19 @@
 plugins {
-    id("com.android.application") version "8.7.3" apply false
-    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
-    // ДОБАВИТЬ ЭТУ СТРОКУ:
-    id("com.google.dagger.hilt.android") version "2.52" apply false
-}
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.kapt")
+    id("com.google.dagger.hilt.android")
 }
 
 android {
     namespace = "ru.izidz.app"
-    compileSdk = 36
+    compileSdk = 35 // Понижено до 35, так как AGP 8.7.3 не поддерживает 36
 
     defaultConfig {
         applicationId = "ru.izidz.app"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 35 // Понижено до 35
         versionCode = 1
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -68,6 +67,7 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.3.0")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
 
+    // Версия Hilt теперь совпадает с версией плагина (2.60.1)
     implementation("com.google.dagger:hilt-android:2.60.1")
     kapt("com.google.dagger:hilt-compiler:2.60.1")
 
